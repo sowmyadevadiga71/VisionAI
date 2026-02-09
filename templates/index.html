@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VisionAI - Multi Disease Detection</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #eef2f7;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+    background: #82a2c3;
+    color: rgb(27, 51, 105);
+    padding: 15px 40px;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 150px;
+    height: 130px;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+
+.nav-left h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+/* ---------- FORM ---------- */
+form {
+    margin-bottom: 25px;
+}
+
+input[type="file"] {
+    padding: 8px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    background: #3498db;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+/* ---------- RESULT ---------- */
+.result {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* ---------- IMAGE DISPLAY ---------- */
+.image-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.image-box {
+    text-align: center;
+}
+
+.image-box img {
+    width: 380px;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+/* ---------- EXPLANATION ---------- */
+.explanation {
+    margin-top: 35px;
+    padding: 25px;
+    background: #f4f6f9;
+    border-left: 6px solid #3498db;
+    font-size: 17px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    text-align: center;
+    margin: 30px 0;
+    color: gray;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ---------- HEADER ---------- -->
+<header class="navbar">
+    <div class="nav-left">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+        <h1>VisionAI — Multi-Disease Eye Detection</h1>
+    </div>
+</header>
+
+<!-- ---------- MAIN CONTENT ---------- -->
+<div class="container">
+
+    <h2>Upload Retina Image</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br><br>
+        <button type="submit">Analyze Image</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            Prediction: {{ result }}
+        </div>
+    {% endif %}
+
+    {% if heatmap %}
+    <div class="image-row">
+
+        <div class="image-box">
+            <h3>Original Image</h3>
+            <img src="{{ image }}">
+        </div>
+
+        <div class="image-box">
+            <h3>AI Heatmap</h3>
+            <img src="{{ heatmap }}">
+        </div>
+
+    </div>
+    {% endif %}
+
+    {% if explanation %}
+        <div class="explanation">
+            <strong>AI Explanation:</strong><br><br>
+            {{ explanation }}
+        </div>
+    {% endif %}
+
+</div>
+
+<footer>
+    VisionAI © Multi Disease Retina Detection using Deep Learning
+</footer>
+
+</body>
+</html>
